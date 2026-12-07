@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas internos — apresentação</title>
+<style>
+/* VOICE sóbria, de sistema interno hospitalar · IDEA um portal de entrada com uma faixa por sistema
+   PICTURE a tela real de cada sistema · COLOUR as cores de cada sistema (verde farmácia, azul Soul MV, verde painel)
+   TYPE Segoe UI/system, como os sistemas · LAYOUT índice no topo, depois uma faixa larga por sistema */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#15181c);--card:light-dark(#fff,#1e2227);--ink:light-dark(#1f2933,#e8ebef);--soft:light-dark(#56616d,#a6b0bb);--line:light-dark(#d9dde3,#343a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1180px;margin:0 auto;padding:32px max(5vw,16px) 8px}
+.top h1{margin:0 0 8px;font-size:clamp(30px,4vw,44px);line-height:1.08;text-wrap:balance}
+.top p{margin:0;color:var(--soft);max-width:66ch}
+.indice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1180px;margin:20px auto 8px;padding:0 max(5vw,16px)}
+.indice a{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;min-height:64px}
+.indice a:hover{border-color:var(--c)}
+.indice b{display:block;font-size:15px}.indice small{color:var(--soft);font-size:13px}
+.selo{flex:none;width:40px;height:40px;border-radius:8px;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+@media(max-width:760px){.indice{grid-template-columns:1fr}}
+</style>
+<header class="top">
+<h1>Três sistemas feitos em casa para a assistência e a farmácia</h1>
+<p>Para cada sistema: o problema que ele resolve, a solução, as telas reais e o sistema funcionando no navegador com dados fictícios.</p>
+</header>
+<nav class="indice" aria-label="Sistemas">
+<a href="#oncologia" style="--c:#0e6b57"><span class="selo">RX</span><span><b>Sistema da Farmácia</b><small>Rótulos de infusão e mapa de produção</small></span></a>
+<a href="#plano" style="--c:#4375a3"><span class="selo">PT</span><span><b>Plano Terapêutico</b><small>Avaliação de metas no PEP</small></span></a>
+<a href="#painel" style="--c:#00995d"><span class="selo">PI</span><span><b>Painel de Indicadores</b><small>Substituto do painel do ERP</small></span></a>
+</nav>
+
+<style>
+.sis{max-width:1180px;margin:28px auto;padding:0 max(5vw,16px)}
+.caixa{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.faixa{background:var(--c);color:#fff;padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.faixa h2{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.15}
+.faixa span{opacity:.9}
+.status{margin-left:auto;font-size:13px;border:1px solid rgba(255,255,255,.7);border-radius:4px;padding:3px 10px}
+.miolo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:24px}
+.texto h3{margin:0 0 6px;font-size:15px;color:var(--c2)}
+.texto p{margin:0 0 16px}
+.texto ul{margin:0 0 16px;padding-left:20px}.texto li{margin:3px 0}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.stack li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--soft)}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+.acoes a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.acoes a.pri{background:var(--c);color:#fff;border-color:transparent}
+.acoes a:focus-visible,.indice a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.telas{display:grid;gap:12px}
+.telas figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.telas img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.telas figcaption{font-size:13px;color:#56616d;padding:8px 12px;border-top:1px solid #e3e6ea;background:#fff}
+.nota{font-size:13px;color:var(--soft);margin:10px 0 0}
+@media(max-width:860px){.miolo{grid-template-columns:1fr}}
+</style>
+
+<section class="sis" id="oncologia" style="--c:#0e6b57;--c2:light-dark(#0e6b57,#7fd0b8)">
+<div class="caixa">
+<div class="faixa"><h2>Sistema da Farmácia · Unimed Oncologia</h2><span>Do preparo ao rótulo, sem planilha</span><span class="status">Em produção</span></div>
+<div class="miolo">
+<div class="texto">
+<h3>O problema</h3>
+<p>O mapa de produção era manual e a diluição de cada quimioterápico era calculada numa planilha, com redigitação de dose e diluente em medicamentos de alto risco.</p>
+<h3>A solução</h3>
+<ul>
+<li>Bipa o atendimento do Soul MV e traz os itens pendentes da prescrição.</li>
+<li>Calcula diluição, volume, tempo e vazão pela regra cadastrada e imprime a etiqueta.</li>
+<li>Cada rótulo gerado entra no mapa de produção, acompanhado em tempo real por farmácia e enfermagem.</li>
+<li>Usa os mesmos usuários do Soul MV e exporta para PDF e Excel.</li>
+</ul>
+<h3>Resultado</h3>
+<p>Do levantamento ao deploy em 2 semanas.</p>
+<ul class="stack"><li>Java 21</li><li>Spring</li><li>React</li><li>WebSocket</li><li>Oracle</li></ul>
+<div class="acoes">
+<a class="pri" href="onco/index.html#rotulos">Usar o sistema (demo)</a>
+</div>
+</div>
+<div class="telas">
+<figure><img src="img/sf_rotulo.webp" alt="Tela de criação de rótulo para infusão medicamentosa" loading="lazy"><figcaption>Criação do rótulo, com o cálculo de diluição pronto</figcaption></figure>
+<figure><img src="img/sf_mapa.webp" alt="Mapa de produção com as colunas Recebido, Manipulando, Liberado e Cancelado" loading="lazy"><figcaption>Mapa de produção do dia</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sis" id="plano" style="--c:#4375a3;--c2:light-dark(#3b5f8a,#9cc0e6)">
+<div class="caixa">
+<div class="faixa"><h2>Plano Terapêutico</h2><span>Metas terapêuticas que saem do papel</span><span class="status">Em produção</span></div>
+<div class="miolo">
+<div class="texto">
+<h3>O problema</h3>
+<p>O PEP registra o plano terapêutico, mas não deixa marcar se cada meta foi alcançada nem medir o resultado por setor.</p>
+<h3>A solução</h3>
+<ul>
+<li>Abre direto da sessão do PEP, no atendimento do paciente, sem novo login.</li>
+<li>Coordenadoras de enfermagem e gerência avaliam cada meta; a decisão é confirmada e travada.</li>
+<li>Toda a equipe multidisciplinar visualiza os planos.</li>
+<li>Painel com cobertura, metas alcançadas e % por setor contra a meta institucional, sem identificar paciente.</li>
+</ul>
+<h3>Próximo passo</h3>
+<p>Evolução de UTI/UCO, com metas avaliadas no próprio documento.</p>
+<ul class="stack"><li>React + TypeScript</li><li>Go</li><li>PostgreSQL</li><li>Oracle (leitura)</li></ul>
+<div class="acoes">
+<a class="pri" href="plano/index.html#paciente">Usar o sistema (demo)</a>
+<a href="plano/index.html#painel">Painel (demo)</a>
+</div>
+</div>
+<div class="telas">
+<figure><img src="img/pt_plano.webp" alt="Perfil do paciente com os planos e a avaliação das metas" loading="lazy"><figcaption>Perfil do paciente, aberto pelo PEP</figcaption></figure>
+<figure><img src="img/pt_painel.webp" alt="Painel com indicadores de cobertura e metas alcançadas por setor" loading="lazy"><figcaption>Painel de acompanhamento</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sis" id="painel" style="--c:#00995d;--c2:light-dark(#00734a,#6fd3a8)">
+<div class="caixa">
+<div class="faixa"><h2>Painel de Indicadores</h2><span>Seus indicadores, do seu jeito</span><span class="status">Em desenvolvimento</span></div>
+<div class="miolo">
+<div class="texto">
+<h3>O problema</h3>
+<p>O painel do ERP é engessado: cada recorte vira um portlet novo, não há filtros nem detalhe ao clicar.</p>
+<h3>A solução</h3>
+<ul>
+<li>Sincroniza automaticamente as páginas que já existem no ERP.</li>
+<li>Cria painéis próprios, com filtros, ordenação e detalhe ao clicar.</li>
+<li>Editor de portlet com SQL, parâmetros e prévia ao vivo.</li>
+<li>Modo TV: a tela do setor entra com usuário próprio.</li>
+</ul>
+<h3>Roadmap</h3>
+<p>Versão mobile e login com a conta Microsoft corporativa.</p>
+<ul class="stack"><li>Spring Boot</li><li>React + TypeScript</li><li>Oracle</li><li>Docker</li></ul>
+<div class="acoes">
+<a class="pri" href="painel/index.html">Usar o sistema (demo)</a>
+</div>
+<p class="nota">Na demo, o Modo administrador usa a senha <strong>demo</strong>.</p>
+</div>
+<div class="telas">
+<figure><img src="img/pi_painel2.webp" alt="Painel Indicadores do PS com cartões, barras, linhas e rosca" loading="lazy"><figcaption>Painel em uso, com filtros</figcaption></figure>
+<figure><img src="img/pi_editor.webp" alt="Editor de portlet com consulta SQL e prévia do gráfico" loading="lazy"><figcaption>Editor de portlet</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.rodape{max-width:1180px;margin:8px auto 48px;padding:0 max(5vw,16px);font-size:13px;color:var(--soft)}
+</style>
+<footer class="rodape">
+<p>As demos rodam o front real de cada sistema no navegador, com dados fictícios; nada é gravado e tudo volta ao início ao recarregar. Impressão, exportação e atualização em tempo real ficam de fora da demo.</p>
+</footer>
+</body>
+</html>
